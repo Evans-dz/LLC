@@ -1,0 +1,1336 @@
+<!--
+  ═══════════════════════════════════════════════════════════════════════
+  EVANS GROUP, LLC  ·  marketing site  ·  single-file build
+
+  DEPLOY
+    1. New repo on github.com. Upload this one file. Keep the name index.html.
+    2. vercel.com/new -> import the repo -> Framework Preset: Other
+       -> leave Build Command and Output Directory EMPTY -> Deploy.
+
+  BEFORE IT GOES LIVE
+    Search this file for  evansgroup.example.com  and replace both hits
+    with your real domain (canonical + og:url, near the top).
+
+  EDITING
+    Colors and fonts ....... the :root variables at the top of <style>
+    Copy and services ...... the <body>, sections marked 01 through 06
+    Prices ................. change the visible text AND the matching
+                             data-amt on that row's <input>, or the
+                             estimator totals will disagree with the page
+  ═══════════════════════════════════════════════════════════════════════
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evans Group, LLC — Website, Hosting &amp; Digital Marketing | Utah</title>
+<meta name="description" content="One accountable partner for your website, hosting, SEO, and social media. Custom builds from $3,000, care plan from $200/mo, content and social from $2,000/mo. Utah-based.">
+<link rel="canonical" href="https://evansgroup.example.com/">
+<meta name="theme-color" content="#DDDBD5">
+<meta name="robots" content="index, follow">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Evans Group, LLC — Website, Hosting &amp; Digital Marketing">
+<meta property="og:description" content="Your website, hosting, SEO, and social handled by one accountable partner. Scope and pricing published up front.">
+<meta property="og:url" content="https://evansgroup.example.com/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314161A'/%3E%3Cpath d='M8 8h16v4H12v4h10v4H12v4h12v4H8z' fill='%23FF4A17'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════
+   Evans Group, LLC
+   Visual system: cured concrete, site signage, submittal sheet.
+   ═══════════════════════════════════════════════════════════ */
+
+:root{
+  --ink:      #14161A;
+  --ink-2:    #4B5058;
+  --ink-3:    #767B83;
+  --slab:     #DDDBD5;
+  --slab-2:   #D2CFC8;
+  --line:     #C2BFB7;
+  --form:     #FAF9F7;
+  --safety:   #FF4A17;
+
+  --dsp: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --bdy: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --mno: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --pad: clamp(1.25rem, 5vw, 5rem);
+  --max: 1200px;
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+
+html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *{ animation-duration:.01ms !important; transition-duration:.01ms !important; }
+}
+
+body{
+  margin:0;
+  background-color:var(--slab);
+  background-image:
+    linear-gradient(to right,  rgba(20,22,26,.038) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20,22,26,.038) 1px, transparent 1px);
+  background-size:44px 44px;
+  color:var(--ink);
+  font-family:var(--bdy);
+  font-size:17px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+
+img,svg{ max-width:100%; display:block; }
+
+a{ color:inherit; }
+
+::selection{ background:var(--safety); color:#fff; }
+
+:focus-visible{
+  outline:3px solid var(--safety);
+  outline-offset:3px;
+}
+
+.skip{
+  position:absolute; left:-9999px; top:0; z-index:99;
+  background:var(--ink); color:var(--slab);
+  padding:.75rem 1.25rem; font-family:var(--mno); font-size:.8rem;
+}
+.skip:focus{ left:0; }
+
+.wrap{
+  width:100%; max-width:var(--max);
+  margin-inline:auto;
+  padding-inline:var(--pad);
+}
+
+/* ── Top bar ─────────────────────────────────────────────── */
+.bar{
+  position:sticky; top:0; z-index:50;
+  display:flex; align-items:center; gap:1.5rem;
+  padding:.85rem var(--pad);
+  background:rgba(221,219,213,.9);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.bar__mark{
+  display:flex; align-items:baseline; gap:.4rem;
+  text-decoration:none; margin-right:auto;
+}
+.bar__markName{
+  font-family:var(--dsp);
+  font-variation-settings:"wdth" 112, "wght" 800;
+  font-size:1.02rem; letter-spacing:-.015em; text-transform:uppercase;
+}
+.bar__markSuffix{
+  font-family:var(--mno); font-size:.62rem; letter-spacing:.14em;
+  color:var(--ink-3);
+}
+.bar__nav{ display:flex; gap:1.6rem; }
+.bar__nav a{
+  font-family:var(--mno); font-size:.74rem; letter-spacing:.1em;
+  text-transform:uppercase; text-decoration:none; color:var(--ink-2);
+  padding-bottom:2px; border-bottom:1px solid transparent;
+  transition:color .18s, border-color .18s;
+}
+.bar__nav a:hover{ color:var(--ink); border-bottom-color:var(--safety); }
+.bar__cta{
+  font-family:var(--mno); font-size:.74rem; letter-spacing:.08em;
+  text-transform:uppercase; text-decoration:none;
+  background:var(--ink); color:var(--slab);
+  padding:.6rem 1rem; white-space:nowrap;
+  transition:background .18s;
+}
+.bar__cta:hover{ background:var(--safety); color:#fff; }
+
+@media (max-width:900px){
+  .bar__nav{ gap:1.1rem; }
+  .bar__nav a:nth-child(2),
+  .bar__nav a:nth-child(4){ display:none; }
+}
+@media (max-width:620px){
+  .bar__nav{ display:none; }
+  .bar{ gap:1rem; }
+}
+
+/* ── Section shell ───────────────────────────────────────── */
+.sheet{
+  padding-block:clamp(4rem, 9vw, 8rem);
+  border-bottom:1px solid var(--line);
+  position:relative;
+}
+.sheet--hero{
+  padding-block:clamp(3rem, 7vw, 6rem) clamp(4rem, 9vw, 8rem);
+}
+.sheet--dark{
+  background:var(--ink);
+  color:var(--slab);
+  border-bottom-color:var(--ink);
+}
+
+/* ── Shared type ─────────────────────────────────────────── */
+.eyebrow{
+  display:flex; align-items:center; gap:.7rem;
+  font-family:var(--mno); font-size:.72rem; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--ink-3);
+  margin:0 0 1.5rem;
+}
+.eyebrow__num{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:1.9rem; height:1.5rem;
+  border:1px solid var(--line); color:var(--ink);
+  font-size:.72rem; letter-spacing:.06em;
+}
+.sheet--dark .eyebrow{ color:#8D9198; }
+.sheet--dark .eyebrow__num{ border-color:#333941; color:var(--slab); }
+
+.head{
+  font-family:var(--dsp);
+  font-variation-settings:"wdth" 108, "wght" 800;
+  font-size:clamp(1.9rem, 4.4vw, 3.15rem);
+  line-height:1.03; letter-spacing:-.026em;
+  margin:0 0 1.1rem; max-width:18ch;
+}
+.lede{
+  font-size:clamp(1.02rem, 1.5vw, 1.14rem);
+  color:var(--ink-2); max-width:62ch; margin:0 0 3rem;
+}
+.sheet--dark .lede{ color:#A6ABB2; }
+
+/* ── 01 Hero ─────────────────────────────────────────────── */
+.hero__head{
+  font-family:var(--dsp);
+  font-variation-settings:"wdth" 118, "wght" 900;
+  font-size:clamp(3rem, 11.5vw, 8.4rem);
+  line-height:.88; letter-spacing:-.042em;
+  text-transform:uppercase;
+  margin:0 0 1.75rem;
+}
+.hero__head em{
+  font-style:normal;
+  color:var(--safety);
+  font-variation-settings:"wdth" 62, "wght" 900;
+}
+.hero__lede{
+  font-size:clamp(1.05rem, 1.7vw, 1.24rem);
+  color:var(--ink-2); max-width:56ch; margin:0 0 3.2rem;
+}
+
+/* Signature A — consolidation diagram */
+.rig{ margin:0 0 3rem; }
+.rig__svg{
+  width:100%; height:auto; max-width:840px;
+  color:var(--ink-3);
+  font-family:var(--mno);
+}
+.rig__box rect{ fill:none; stroke:var(--line); stroke-width:1.5; }
+.rig__box text{
+  fill:var(--ink-2); font-size:14px; letter-spacing:.02em;
+}
+.rig__old{ opacity:.72; }
+.rig__newBox{ fill:var(--ink); stroke:none; }
+.rig__newLabel{
+  fill:var(--safety); font-family:var(--dsp);
+  font-variation-settings:"wdth" 112,"wght" 800;
+  font-size:26px; letter-spacing:.01em;
+}
+.rig__newSub{ fill:#9AA0A8; font-size:13px; }
+.rig__cap{
+  font-family:var(--mno); font-size:.76rem; letter-spacing:.02em;
+  color:var(--ink-3); margin-top:1rem; max-width:52ch;
+}
+
+.rig__lines path,
+.rig__tick path{
+  stroke-dasharray:400;
+  stroke-dashoffset:400;
+  animation:draw 1.15s cubic-bezier(.65,.02,.3,1) forwards;
+}
+.rig__lines path:nth-child(1){ animation-delay:.15s; }
+.rig__lines path:nth-child(2){ animation-delay:.28s; }
+.rig__lines path:nth-child(3){ animation-delay:.41s; }
+.rig__lines path:nth-child(4){ animation-delay:.54s; }
+.rig__tick path{ animation-delay:.9s; }
+@keyframes draw{ to{ stroke-dashoffset:0; } }
+@media (prefers-reduced-motion: reduce){
+  .rig__lines path, .rig__tick path{ stroke-dashoffset:0; }
+}
+
+.hero__acts{ display:flex; flex-wrap:wrap; gap:.85rem; margin-bottom:3.2rem; }
+
+.hero__facts{
+  list-style:none; margin:0; padding:1.5rem 0 0;
+  border-top:1px solid var(--line);
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:1.4rem;
+  font-size:.9rem; color:var(--ink-2);
+}
+.hero__facts span{
+  display:block;
+  font-family:var(--dsp); font-variation-settings:"wdth" 108,"wght" 800;
+  font-size:1.5rem; color:var(--ink); letter-spacing:-.02em;
+  margin-bottom:.1rem;
+}
+
+/* ── Buttons ─────────────────────────────────────────────── */
+.btn{
+  display:inline-block; text-decoration:none; text-align:center;
+  font-family:var(--mno); font-size:.78rem; letter-spacing:.1em;
+  text-transform:uppercase; padding:.95rem 1.6rem;
+  border:1px solid var(--ink); cursor:pointer;
+  transition:background .18s, color .18s, border-color .18s, transform .12s;
+}
+.btn--solid{ background:var(--ink); color:var(--slab); }
+.btn--solid:hover{ background:var(--safety); border-color:var(--safety); color:#fff; }
+.btn--ghost{ background:transparent; color:var(--ink); }
+.btn--ghost:hover{ background:var(--ink); color:var(--slab); }
+.btn--full{ display:block; width:100%; }
+.btn:active{ transform:translateY(1px); }
+
+/* ── 02 Scope cards ──────────────────────────────────────── */
+.spec{
+  display:grid; grid-template-columns:repeat(2,1fr); gap:1.25rem;
+}
+.spec__card{
+  background:var(--form);
+  border:1px solid var(--line);
+  padding:clamp(1.5rem,3vw,2.25rem);
+  display:flex; flex-direction:column;
+}
+.spec__card--wide{ grid-column:1 / -1; }
+
+.spec__top{
+  display:flex; justify-content:space-between; align-items:flex-start;
+  gap:1.5rem; padding-bottom:1rem; border-bottom:2px solid var(--ink);
+  margin-bottom:1.15rem;
+}
+.spec__name{
+  font-family:var(--dsp); font-variation-settings:"wdth" 105,"wght" 700;
+  font-size:1.3rem; line-height:1.12; letter-spacing:-.018em; margin:0;
+}
+.spec__price{ margin:0; text-align:right; white-space:nowrap; }
+.spec__price b{
+  display:block;
+  font-family:var(--dsp); font-variation-settings:"wdth" 108,"wght" 800;
+  font-size:1.55rem; letter-spacing:-.025em; line-height:1;
+}
+.spec__price span{
+  font-family:var(--mno); font-size:.66rem; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--ink-3);
+}
+.spec__blurb{ margin:0 0 1.15rem; color:var(--ink-2); font-size:.98rem; }
+
+.spec__list{ list-style:none; margin:0 0 1.15rem; padding:0; }
+.spec__list li{
+  position:relative; padding-left:1.4rem; margin-bottom:.6rem;
+  font-size:.95rem; line-height:1.5;
+}
+.spec__list li::before{
+  content:""; position:absolute; left:0; top:.62em;
+  width:.55rem; height:1px; background:var(--safety);
+}
+.spec__list--two{ columns:2; column-gap:2.25rem; }
+.spec__list--two li{ break-inside:avoid; }
+
+.spec__platforms{
+  display:flex; flex-wrap:wrap; gap:.4rem; margin:0 0 1.15rem;
+}
+.spec__platforms span{
+  font-family:var(--mno); font-size:.68rem; letter-spacing:.06em;
+  border:1px solid var(--line); padding:.28rem .6rem; color:var(--ink-2);
+}
+.spec__excl{
+  margin:auto 0 0; padding-top:.9rem; border-top:1px solid var(--line);
+  font-size:.85rem; color:var(--ink-3);
+}
+.spec__pay{
+  margin:auto 0 0; padding-top:.9rem; border-top:1px solid var(--line);
+  font-family:var(--mno); font-size:.75rem; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--ink-2);
+}
+
+@media (max-width:820px){
+  .spec{ grid-template-columns:1fr; }
+  .spec__list--two{ columns:1; }
+}
+
+/* ── 03 Timeline ─────────────────────────────────────────── */
+.track{
+  list-style:none; margin:0; padding:0;
+  display:grid; grid-template-columns:repeat(4,1fr);
+  border-top:1px solid #333941;
+}
+.track__step{
+  padding:1.75rem 1.5rem 1.75rem 0;
+  border-right:1px solid #333941;
+  position:relative;
+}
+.track__step:last-child{ border-right:none; }
+.track__step::before{
+  content:""; position:absolute; top:-1px; left:0;
+  width:38%; height:3px; background:var(--safety);
+}
+.track__when{
+  font-family:var(--mno); font-size:.72rem; letter-spacing:.14em;
+  text-transform:uppercase; color:#8D9198; margin:0 0 .8rem;
+}
+.track__what{
+  font-family:var(--dsp); font-variation-settings:"wdth" 108,"wght" 800;
+  font-size:1.6rem; letter-spacing:-.025em; margin:0 0 .55rem;
+  text-transform:uppercase;
+}
+.track__desc{ margin:0; font-size:.93rem; color:#A6ABB2; }
+
+@media (max-width:820px){
+  .track{ grid-template-columns:1fr; }
+  .track__step{ border-right:none; border-bottom:1px solid #333941; padding-right:0; }
+  .track__step:last-child{ border-bottom:none; }
+}
+
+/* ── 04 Estimator (signature) ────────────────────────────── */
+.est{
+  display:grid; grid-template-columns:1fr 340px; gap:1.25rem;
+  align-items:start;
+}
+.est__pick{
+  background:var(--form); border:1px solid var(--line);
+  padding:clamp(1.25rem,2.5vw,2rem);
+}
+.est__group{ border:none; margin:0 0 1.75rem; padding:0; }
+.est__group:last-of-type{ margin-bottom:1.25rem; }
+.est__legend{
+  font-family:var(--mno); font-size:.7rem; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--ink-3);
+  padding:0 0 .75rem; margin:0; width:100%;
+  border-bottom:1px solid var(--line);
+}
+
+.line{
+  display:flex; align-items:center; gap:1rem;
+  padding:1rem .35rem; border-bottom:1px solid var(--slab-2);
+  cursor:pointer;
+  transition:background .15s;
+}
+.line:hover{ background:rgba(255,74,23,.045); }
+.line--qty{ cursor:default; }
+.line--qty:hover{ background:transparent; }
+
+.line input[type="checkbox"]{
+  position:absolute; opacity:0; width:0; height:0;
+}
+.line__box{
+  flex:0 0 auto; width:1.2rem; height:1.2rem;
+  border:1.5px solid var(--ink-3); background:transparent;
+  position:relative; transition:background .15s, border-color .15s;
+}
+.line__box::after{
+  content:""; position:absolute; inset:0;
+  background:var(--safety);
+  transform:scale(0); transition:transform .15s cubic-bezier(.3,1.4,.5,1);
+}
+.line input:checked ~ .line__box{ border-color:var(--safety); }
+.line input:checked ~ .line__box::after{ transform:scale(.6); }
+.line input:focus-visible ~ .line__box{ outline:3px solid var(--safety); outline-offset:2px; }
+
+.line__body{ flex:1 1 auto; min-width:0; }
+.line__name{ display:block; font-weight:600; font-size:.98rem; line-height:1.3; }
+.line__note{ display:block; font-size:.83rem; color:var(--ink-3); line-height:1.4; margin-top:.15rem; }
+.line__amt{
+  flex:0 0 auto; text-align:right; white-space:nowrap;
+  font-family:var(--dsp); font-variation-settings:"wdth" 105,"wght" 700;
+  font-size:1.02rem; letter-spacing:-.015em;
+}
+.line__amt i{
+  display:block; font-style:normal;
+  font-family:var(--mno); font-size:.63rem; letter-spacing:.08em;
+  color:var(--ink-3); text-transform:uppercase;
+}
+
+.qty{ display:flex; align-items:center; border:1px solid var(--line); }
+.qty__btn{
+  width:2rem; height:2rem; border:none; background:transparent;
+  font-family:var(--mno); font-size:1rem; color:var(--ink-2);
+  cursor:pointer; line-height:1;
+  transition:background .15s, color .15s;
+}
+.qty__btn:hover{ background:var(--ink); color:var(--slab); }
+.qty__val{
+  width:2.6rem; height:2rem; border:none; border-inline:1px solid var(--line);
+  background:transparent; text-align:center;
+  font-family:var(--mno); font-size:.85rem; color:var(--ink);
+  -moz-appearance:textfield;
+}
+.qty__val::-webkit-outer-spin-button,
+.qty__val::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+
+.est__foot{
+  margin:0; font-size:.85rem; color:var(--ink-3);
+  padding-top:1rem; border-top:1px solid var(--line);
+}
+
+.tally{
+  background:var(--ink); color:var(--slab);
+  padding:1.75rem 1.5rem;
+  position:sticky; top:5rem;
+}
+.tally__label{
+  font-family:var(--mno); font-size:.7rem; letter-spacing:.16em;
+  text-transform:uppercase; color:#8D9198; margin:0 0 1.25rem;
+}
+.tally__row{
+  display:flex; justify-content:space-between; align-items:baseline;
+  gap:1rem; margin-bottom:.85rem;
+}
+.tally__row span{ font-size:.92rem; color:#A6ABB2; }
+.tally__row b{
+  font-family:var(--dsp); font-variation-settings:"wdth" 105,"wght" 700;
+  font-size:1.35rem; letter-spacing:-.02em;
+}
+.tally__row b i{ font-style:normal; color:var(--safety); }
+.tally__row--big b{
+  font-size:2.3rem; color:var(--safety);
+  font-variation-settings:"wdth" 110,"wght" 800;
+}
+.tally__row--muted b{ font-size:1.05rem; color:#A6ABB2; }
+.tally__rule{ height:1px; background:#333941; margin:1.25rem 0; }
+.tally__fine{
+  font-size:.78rem; line-height:1.5; color:#8D9198; margin:.6rem 0 1.25rem;
+}
+.tally__fine:last-child{ margin-bottom:0; }
+.tally .btn--solid{
+  background:var(--safety); border-color:var(--safety); color:#fff;
+}
+.tally .btn--solid:hover{ background:var(--slab); border-color:var(--slab); color:var(--ink); }
+
+@media (max-width:900px){
+  .est{ grid-template-columns:1fr; }
+  .tally{ position:static; }
+}
+
+/* ── 05 Split + note ─────────────────────────────────────── */
+.split{ display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; margin-bottom:2.5rem; }
+.split__col{
+  background:var(--form); border:1px solid var(--line);
+  padding:clamp(1.5rem,3vw,2.25rem);
+}
+.split__col--accent{ border-top:3px solid var(--safety); }
+.split__head{
+  font-family:var(--dsp); font-variation-settings:"wdth" 108,"wght" 800;
+  font-size:1.25rem; text-transform:uppercase; letter-spacing:-.015em;
+  margin:0 0 1.1rem; padding-bottom:.75rem; border-bottom:1px solid var(--line);
+}
+.split__list{ list-style:none; margin:0; padding:0; }
+.split__list li{
+  position:relative; padding-left:1.4rem; margin-bottom:.7rem; font-size:.96rem;
+}
+.split__list li::before{
+  content:""; position:absolute; left:0; top:.62em;
+  width:.55rem; height:1px; background:var(--ink-3);
+}
+.split__col--accent .split__list li::before{ background:var(--safety); }
+
+.note{
+  border-left:3px solid var(--safety);
+  padding:.35rem 0 .35rem 1.35rem;
+  font-size:.96rem; color:var(--ink-2); max-width:70ch; margin:0;
+}
+.note b{ color:var(--ink); }
+
+@media (max-width:820px){ .split{ grid-template-columns:1fr; } }
+
+/* ── 06 Contact ──────────────────────────────────────────── */
+.close{ display:grid; grid-template-columns:1fr 340px; gap:1.25rem; align-items:start; }
+
+.form{
+  display:grid; grid-template-columns:1fr 1fr; gap:1.1rem;
+  background:#1B1E24; border:1px solid #333941;
+  padding:clamp(1.35rem,2.5vw,2rem);
+}
+.field{ display:flex; flex-direction:column; }
+.field--full{ grid-column:1 / -1; }
+.field label{
+  font-family:var(--mno); font-size:.7rem; letter-spacing:.13em;
+  text-transform:uppercase; color:#8D9198; margin-bottom:.5rem;
+}
+.field .opt{ color:#5D636B; letter-spacing:.08em; }
+.field input,
+.field textarea{
+  background:transparent; border:none; border-bottom:1px solid #40464F;
+  color:var(--slab); font-family:var(--bdy); font-size:1rem;
+  padding:.55rem 0; width:100%;
+  transition:border-color .18s;
+}
+.field textarea{
+  border:1px solid #40464F; padding:.7rem; resize:vertical;
+}
+.field input:focus,
+.field textarea:focus{ outline:none; border-color:var(--safety); }
+.field input::placeholder,
+.field textarea::placeholder{ color:#5D636B; }
+
+.form__scope{
+  font-family:var(--mno); font-size:.75rem; letter-spacing:.04em;
+  color:#8D9198; margin:0 0 1rem;
+  padding:.7rem .85rem; border:1px dashed #40464F;
+}
+.form__scope b{ color:var(--safety); }
+.form .btn--solid{ background:var(--safety); border-color:var(--safety); color:#fff; }
+.form .btn--solid:hover{ background:var(--slab); border-color:var(--slab); color:var(--ink); }
+.form__fine{ font-size:.79rem; color:#8D9198; margin:.9rem 0 0; text-align:center; }
+.form__fine a{ color:var(--safety); }
+
+.card{
+  background:var(--slab); color:var(--ink);
+  padding:1.75rem 1.5rem;
+  border-top:3px solid var(--safety);
+}
+.card__eyebrow{
+  font-family:var(--mno); font-size:.68rem; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--ink-3); margin:0 0 1rem;
+}
+.card__name{
+  font-family:var(--dsp); font-variation-settings:"wdth" 108,"wght" 800;
+  font-size:1.7rem; letter-spacing:-.028em; margin:0; text-transform:uppercase;
+}
+.card__role{ font-size:.88rem; color:var(--ink-2); margin:.2rem 0 1.35rem; }
+.card__lines{ list-style:none; margin:0 0 1.35rem; padding:0; }
+.card__lines li{
+  display:flex; justify-content:space-between; gap:1rem;
+  padding:.6rem 0; border-top:1px solid var(--line);
+  font-size:.9rem; text-align:right;
+}
+.card__lines span{
+  font-family:var(--mno); font-size:.68rem; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--ink-3); text-align:left;
+}
+.card__lines a{ text-decoration:none; border-bottom:1px solid var(--safety); }
+.card__work{
+  font-size:.84rem; color:var(--ink-2); margin:0;
+  padding-top:1rem; border-top:1px solid var(--line);
+}
+
+@media (max-width:900px){ .close{ grid-template-columns:1fr; } }
+@media (max-width:560px){ .form{ grid-template-columns:1fr; } }
+
+/* ── Footer ──────────────────────────────────────────────── */
+.foot{ background:var(--ink); color:var(--slab); padding-block:3rem; }
+.foot__in{ display:flex; flex-direction:column; gap:.4rem; }
+.foot__name{
+  font-family:var(--dsp); font-variation-settings:"wdth" 112,"wght" 800;
+  font-size:1.4rem; text-transform:uppercase; letter-spacing:-.02em; margin:0;
+}
+.foot__meta{
+  font-family:var(--mno); font-size:.72rem; letter-spacing:.13em;
+  text-transform:uppercase; color:#8D9198; margin:0;
+}
+.foot__legal{ font-size:.8rem; color:#6E747C; margin:1.25rem 0 0; max-width:60ch; }
+
+/* ── Scroll reveal ───────────────────────────────────────── */
+.reveal{ opacity:0; transform:translateY(18px); }
+.reveal.is-in{
+  opacity:1; transform:none;
+  transition:opacity .6s ease, transform .6s cubic-bezier(.2,.7,.3,1);
+}
+@media (prefers-reduced-motion: reduce){
+  .reveal{ opacity:1; transform:none; }
+}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Evans Group, LLC",
+  "description": "Web design, hosting, SEO, and social media management for local businesses.",
+  "email": "evanszac59@gmail.com",
+  "telephone": "+1-435-224-6987",
+  "founder": { "@type": "Person", "name": "Zac Evans" },
+  "areaServed": { "@type": "State", "name": "Utah" },
+  "address": { "@type": "PostalAddress", "addressRegion": "UT", "addressCountry": "US" },
+  "makesOffer": [
+    { "@type": "Offer", "name": "Website Design & Development", "price": "3000", "priceCurrency": "USD" },
+    { "@type": "Offer", "name": "Website Care Plan", "price": "200", "priceCurrency": "USD" },
+    { "@type": "Offer", "name": "Content & Social Media Management", "price": "2000", "priceCurrency": "USD" }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip" href="#sheet-01">Skip to content</a>
+
+<header class="bar">
+  <a class="bar__mark" href="#top">
+    <span class="bar__markName">Evans Group</span>
+    <span class="bar__markSuffix">LLC</span>
+  </a>
+  <nav class="bar__nav" aria-label="Sections">
+    <a href="#sheet-02">Scope</a>
+    <a href="#sheet-03">Timeline</a>
+    <a href="#sheet-04">Pricing</a>
+    <a href="#sheet-05">Add-ons</a>
+  </nav>
+  <a class="bar__cta" href="#contact">Start a project</a>
+</header>
+
+<main id="top">
+
+  <!-- ══ 01 · HERO ══════════════════════════════════════════ -->
+  <section class="sheet sheet--hero" id="sheet-01">
+    <div class="wrap">
+
+      <p class="eyebrow"><span class="eyebrow__num">01</span> Web design · Hosting · Digital marketing · Utah</p>
+
+      <h1 class="hero__head">
+        Your marketing<br>
+        isn't <em>five</em><br>
+        vendors.
+      </h1>
+
+      <p class="hero__lede">
+        Most local businesses end up with a web designer, a separate host, an SEO
+        service, and a social media agency — four invoices, four inboxes, and nobody
+        who owns the result. Evans Group is one accountable partner for all of it.
+      </p>
+
+      <!-- SIGNATURE ELEMENT A: the consolidation diagram -->
+      <figure class="rig" aria-labelledby="rig-cap">
+        <svg class="rig__svg" viewBox="0 0 760 300" role="img"
+             aria-label="Diagram: four separate vendors — web designer, host, SEO service, social agency — consolidating into one partner.">
+          <g class="rig__lines" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M232 46 H352 Q392 46 392 96 V132" />
+            <path d="M232 112 H352 Q392 112 392 132" />
+            <path d="M232 178 H352 Q392 178 392 152 V132" />
+            <path d="M232 244 H352 Q392 244 392 182 V132" />
+          </g>
+
+          <g class="rig__old">
+            <g class="rig__box"><rect x="8" y="26" width="224" height="40"/><text x="24" y="52">Web designer</text></g>
+            <g class="rig__box"><rect x="8" y="92" width="224" height="40"/><text x="24" y="118">Hosting company</text></g>
+            <g class="rig__box"><rect x="8" y="158" width="224" height="40"/><text x="24" y="184">SEO service</text></g>
+            <g class="rig__box"><rect x="8" y="224" width="224" height="40"/><text x="24" y="250">Social agency</text></g>
+          </g>
+
+          <g class="rig__new">
+            <rect x="440" y="96" width="304" height="98" class="rig__newBox"/>
+            <text x="466" y="136" class="rig__newLabel">ONE PARTNER</text>
+            <text x="466" y="166" class="rig__newSub">One invoice. One number to call.</text>
+          </g>
+
+          <g class="rig__tick" stroke="currentColor" stroke-width="1.5" fill="none">
+            <path d="M392 132 L440 132" />
+            <path d="M428 124 L440 132 L428 140" />
+          </g>
+        </svg>
+        <figcaption id="rig-cap" class="rig__cap">
+          Same work, consolidated. Nothing falls between vendors because there aren't any.
+        </figcaption>
+      </figure>
+
+      <div class="hero__acts">
+        <a class="btn btn--solid" href="#sheet-04">See the pricing</a>
+        <a class="btn btn--ghost" href="#contact">Book a discovery call</a>
+      </div>
+
+      <ul class="hero__facts">
+        <li><span>3–4 wks</span> typical build</li>
+        <li><span>2</span> revision rounds included</li>
+        <li><span>14 days</span> post-launch support</li>
+        <li><span>You</span> own the site and accounts</li>
+      </ul>
+
+    </div>
+  </section>
+
+  <!-- ══ 02 · SCOPE ═════════════════════════════════════════ -->
+  <section class="sheet" id="sheet-02">
+    <div class="wrap">
+      <p class="eyebrow"><span class="eyebrow__num">02</span> What's in scope</p>
+      <h2 class="head">Three services. Every line item published.</h2>
+      <p class="lede">
+        These are the actual scope lines from our services agreement — not a
+        summary of them. If it isn't listed, it's quoted separately before any work starts.
+      </p>
+
+      <div class="spec">
+
+        <article class="spec__card">
+          <header class="spec__top">
+            <h3 class="spec__name">Website design &amp; development</h3>
+            <p class="spec__price"><b>$3,000</b><span>one-time</span></p>
+          </header>
+          <p class="spec__blurb">A custom, mobile-responsive marketing site built around your brand and your market.</p>
+          <ul class="spec__list">
+            <li>Custom design tailored to your brand — you supply the logo and brand assets</li>
+            <li>Up to 5 page templates (Home, Projects, Services, About, Contact)</li>
+            <li>Contact and inquiry form with email delivery</li>
+            <li>Photo gallery or project showcase</li>
+            <li>On-page SEO: titles, meta descriptions, heading structure, alt text, clean URLs, XML sitemap</li>
+            <li>Google Analytics 4 and Search Console configured</li>
+            <li>Responsive on desktop, tablet, and mobile, with accessibility considerations</li>
+            <li>Deployment, domain connection, and SSL</li>
+            <li>Two rounds of revisions during the build</li>
+            <li>14-day post-launch support window</li>
+          </ul>
+          <p class="spec__pay">50% to begin · 50% at launch</p>
+        </article>
+
+        <article class="spec__card">
+          <header class="spec__top">
+            <h3 class="spec__name">Website care plan</h3>
+            <p class="spec__price"><b>$200</b><span>per month</span></p>
+          </header>
+          <p class="spec__blurb">Keeps the site online, fast, secure, and current after launch.</p>
+          <ul class="spec__list">
+            <li>Hosting on a fast, secure platform</li>
+            <li>Domain and DNS management</li>
+            <li>SSL certificate management</li>
+            <li>Uptime and security monitoring</li>
+            <li>Regular backups</li>
+            <li>Content edits up to 2 hours per month — minor edits done within 2 business days</li>
+            <li>Monthly performance check and email support</li>
+          </ul>
+          <p class="spec__excl"><b>Not included:</b> net-new pages, major redesigns, or new features. Those get quoted separately.</p>
+        </article>
+
+        <article class="spec__card spec__card--wide">
+          <header class="spec__top">
+            <h3 class="spec__name">Content &amp; social media management</h3>
+            <p class="spec__price"><b>$2,000</b><span>per month</span></p>
+          </header>
+          <p class="spec__blurb">Original content — shot, edited, and published — with the scope capped so the quality stays high.</p>
+          <ul class="spec__list spec__list--two">
+            <li>Up to 8 content pieces per month, repurposed across your active platforms (8 total, not 8 per platform)</li>
+            <li>One on-site capture session per month, up to 4 hours, for original photo and video</li>
+            <li>Professional editing into platform-ready posts, reels, and shorts</li>
+            <li>Caption writing, hashtags, scheduling, and publishing</li>
+            <li>Monthly content calendar and planning</li>
+            <li>Community management — comments and messages monitored on business days</li>
+            <li>Google Business Profile posts and upkeep</li>
+            <li>Ongoing local SEO: GBP optimization, listing consistency, on-page improvements, keyword focus</li>
+            <li>Monthly report on reach, growth, and engagement</li>
+          </ul>
+          <p class="spec__platforms">
+            <span>Instagram</span><span>Facebook</span><span>TikTok</span><span>YouTube Shorts</span><span>LinkedIn</span><span>Google Business Profile</span>
+          </p>
+          <p class="spec__excl"><b>Not included:</b> paid ad management and ad spend (available as an add-on), and content requiring travel beyond the local service area.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 03 · TIMELINE ══════════════════════════════════════ -->
+  <section class="sheet sheet--dark" id="sheet-03">
+    <div class="wrap">
+      <p class="eyebrow"><span class="eyebrow__num">03</span> Build timeline</p>
+      <h2 class="head">Kickoff to live in three to four weeks.</h2>
+      <p class="lede">Assuming assets and feedback come back inside three business days. The schedule moves when they don't — that's the one thing that shifts a launch date.</p>
+
+      <ol class="track">
+        <li class="track__step">
+          <p class="track__when">Week 0</p>
+          <h3 class="track__what">Kickoff</h3>
+          <p class="track__desc">Discovery call, brand assets, goals, and content gathering.</p>
+        </li>
+        <li class="track__step">
+          <p class="track__when">Weeks 1–2</p>
+          <h3 class="track__what">Build</h3>
+          <p class="track__desc">Design and development of the site.</p>
+        </li>
+        <li class="track__step">
+          <p class="track__when">Week 3</p>
+          <h3 class="track__what">Review</h3>
+          <p class="track__desc">You review. Up to two rounds of revisions applied.</p>
+        </li>
+        <li class="track__step">
+          <p class="track__when">Week 4</p>
+          <h3 class="track__what">Launch</h3>
+          <p class="track__desc">Final checks, domain connection, go live. Monthly services begin.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ══ 04 · ESTIMATOR (signature) ═════════════════════════ -->
+  <section class="sheet" id="sheet-04">
+    <div class="wrap">
+      <p class="eyebrow"><span class="eyebrow__num">04</span> Build your scope</p>
+      <h2 class="head">Price it yourself. Right now.</h2>
+      <p class="lede">
+        Every number below is the real rate from our services agreement. Check what you
+        need and the total updates — no form wall, no "contact us for pricing."
+      </p>
+
+      <div class="est">
+        <form class="est__pick" id="estimator">
+
+          <fieldset class="est__group">
+            <legend class="est__legend">Core services</legend>
+
+            <label class="line">
+              <input type="checkbox" data-kind="once" data-amt="3000" checked>
+              <span class="line__box" aria-hidden="true"></span>
+              <span class="line__body">
+                <span class="line__name">Website design &amp; development</span>
+                <span class="line__note">Up to 5 pages, SEO foundation, analytics, launch</span>
+              </span>
+              <span class="line__amt">$3,000<i>once</i></span>
+            </label>
+
+            <label class="line">
+              <input type="checkbox" data-kind="month" data-amt="200" checked>
+              <span class="line__box" aria-hidden="true"></span>
+              <span class="line__body">
+                <span class="line__name">Website care plan</span>
+                <span class="line__note">Hosting, domain, SSL, monitoring, backups, edits</span>
+              </span>
+              <span class="line__amt">$200<i>/mo</i></span>
+            </label>
+
+            <label class="line">
+              <input type="checkbox" data-kind="month" data-amt="2000" checked>
+              <span class="line__box" aria-hidden="true"></span>
+              <span class="line__body">
+                <span class="line__name">Content &amp; social media management</span>
+                <span class="line__note">8 pieces/mo, monthly on-site shoot, local SEO, reporting</span>
+              </span>
+              <span class="line__amt">$2,000<i>/mo</i></span>
+            </label>
+
+            <label class="line">
+              <input type="checkbox" data-kind="once" data-amt="150">
+              <span class="line__box" aria-hidden="true"></span>
+              <span class="line__body">
+                <span class="line__name">Google Workspace setup</span>
+                <span class="line__note">Email at your domain, Drive, calendar. Google bills ~$7/user/mo directly.</span>
+              </span>
+              <span class="line__amt">$150<i>once</i></span>
+            </label>
+          </fieldset>
+
+          <fieldset class="est__group">
+            <legend class="est__legend">Add-ons</legend>
+
+            <label class="line">
+              <input type="checkbox" data-kind="month" data-amt="500" data-from="1">
+              <span class="line__box" aria-hidden="true"></span>
+              <span class="line__body">
+                <span class="line__name">Paid ad management</span>
+                <span class="line__note">Google and Meta Ads. Ad spend billed to you by the platform.</span>
+              </span>
+              <span class="line__amt">from $500<i>/mo</i></span>
+            </label>
+
+            <label class="line">
+              <input type="checkbox" data-kind="month" data-amt="300" data-from="1">
+              <span class="line__box" aria-hidden="true"></span>
+              <span class="line__body">
+                <span class="line__name">Email marketing / newsletters</span>
+                <span class="line__note">Written, designed, scheduled, and reported on</span>
+              </span>
+              <span class="line__amt">from $300<i>/mo</i></span>
+            </label>
+
+            <div class="line line--qty">
+              <span class="line__body">
+                <span class="line__name">Extra social posts</span>
+                <span class="line__note">Beyond the 8 included each month</span>
+              </span>
+              <span class="qty">
+                <button type="button" class="qty__btn" data-step="-1" aria-label="One fewer extra post">–</button>
+                <input class="qty__val" type="number" value="0" min="0" max="40" step="1"
+                       data-kind="month" data-amt="75" aria-label="Extra social posts per month">
+                <button type="button" class="qty__btn" data-step="1" aria-label="One more extra post">+</button>
+              </span>
+              <span class="line__amt">$75<i>/post</i></span>
+            </div>
+
+            <div class="line line--qty">
+              <span class="line__body">
+                <span class="line__name">Extra on-site shoot</span>
+                <span class="line__note">Additional half-day of photo and video capture</span>
+              </span>
+              <span class="qty">
+                <button type="button" class="qty__btn" data-step="-1" aria-label="One fewer extra shoot">–</button>
+                <input class="qty__val" type="number" value="0" min="0" max="12" step="1"
+                       data-kind="month" data-amt="250" aria-label="Extra half-day shoots per month">
+                <button type="button" class="qty__btn" data-step="1" aria-label="One more extra shoot">+</button>
+              </span>
+              <span class="line__amt">$250<i>/half-day</i></span>
+            </div>
+          </fieldset>
+
+          <p class="est__foot">
+            Logo and brand identity, extra pages, and new features are quoted individually.
+            Anything outside an agreed scope runs $95/hour.
+          </p>
+        </form>
+
+        <aside class="tally" aria-live="polite">
+          <p class="tally__label">Your scope</p>
+
+          <div class="tally__row">
+            <span>One-time</span>
+            <b id="sumOnce">$3,000</b>
+          </div>
+          <div class="tally__row">
+            <span>Monthly</span>
+            <b id="sumMonth">$2,200<i id="sumFrom" hidden>+</i></b>
+          </div>
+
+          <div class="tally__rule"></div>
+
+          <div class="tally__row tally__row--big">
+            <span>Due to start</span>
+            <b id="sumStart">$3,700</b>
+          </div>
+          <p class="tally__fine" id="startNote">50% build deposit ($1,500) plus your first month.</p>
+
+          <div class="tally__rule"></div>
+
+          <div class="tally__row tally__row--muted">
+            <span>Year one, all in</span>
+            <b id="sumYear">$29,400</b>
+          </div>
+
+          <a class="btn btn--solid btn--full" href="#contact" id="sendScope">Send this scope to Zac</a>
+          <p class="tally__fine">Monthly services bill in advance on the 1st. After an initial three-month term, either side can cancel with 30 days' notice.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 05 · RESPONSIBILITIES ══════════════════════════════ -->
+  <section class="sheet" id="sheet-05">
+    <div class="wrap">
+      <p class="eyebrow"><span class="eyebrow__num">05</span> Who does what</p>
+      <h2 class="head">Two short lists, so nothing stalls.</h2>
+
+      <div class="split">
+        <div class="split__col">
+          <h3 class="split__head">You provide</h3>
+          <ul class="split__list">
+            <li>Logo and brand assets</li>
+            <li>Feedback and approvals within 3 business days</li>
+            <li>Access to your domain, hosting, social, and Google accounts</li>
+            <li>Details about your business, services, and projects</li>
+            <li>Site access and coordination for on-site shoots</li>
+          </ul>
+        </div>
+        <div class="split__col split__col--accent">
+          <h3 class="split__head">I handle</h3>
+          <ul class="split__list">
+            <li>Design, development, and launch</li>
+            <li>Hosting, DNS, SSL, backups, and monitoring</li>
+            <li>Shooting, editing, writing, scheduling, and publishing</li>
+            <li>Local SEO and Google Business Profile</li>
+            <li>Analytics setup and one monthly report covering site and social</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="note">
+        <b>Straight talk on results.</b> I'll put professional best effort into every
+        piece of this. I won't promise specific rankings, traffic numbers, follower
+        counts, or leads — those depend on search and social algorithms, your market,
+        your competition, and how fast you get me what I need. Anyone guaranteeing you
+        a number is guessing.
+      </p>
+    </div>
+  </section>
+
+  <!-- ══ 06 · CONTACT ═══════════════════════════════════════ -->
+  <section class="sheet sheet--dark" id="contact">
+    <div class="wrap">
+      <p class="eyebrow"><span class="eyebrow__num">06</span> Start a project</p>
+      <h2 class="head">Tell me about the business.</h2>
+      <p class="lede">A 20-minute call is usually enough to know whether this is a fit. If it isn't, I'll say so.</p>
+
+      <div class="close">
+        <form class="form" id="contactForm">
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-biz">Business name</label>
+            <input id="f-biz" name="business" type="text" autocomplete="organization" required>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="f-phone">Phone <span class="opt">optional</span></label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel">
+          </div>
+          <div class="field field--full">
+            <label for="f-msg">What are you trying to fix?</label>
+            <textarea id="f-msg" name="message" rows="4" placeholder="No website, outdated site, no one posting, phone isn't ringing…"></textarea>
+          </div>
+          <div class="field field--full">
+            <p class="form__scope" id="scopeEcho">Scope selected above: <b>—</b></p>
+            <button class="btn btn--solid btn--full" type="submit">Send it</button>
+            <p class="form__fine">Opens your email app with everything filled in. Prefer to skip the form? <a href="mailto:evanszac59@gmail.com">Email me directly</a>.</p>
+          </div>
+        </form>
+
+        <div class="card">
+          <p class="card__eyebrow">Direct</p>
+          <p class="card__name">Zac Evans</p>
+          <p class="card__role">Owner · Evans Group, LLC</p>
+          <ul class="card__lines">
+            <li><span>Email</span><a href="mailto:evanszac59@gmail.com">evanszac59@gmail.com</a></li>
+            <li><span>Phone</span><a href="tel:+14352246987">(435) 224-6987</a></li>
+            <li><span>Serving</span>Utah and surrounding area</li>
+          </ul>
+          <!-- Add real client logos or project links here once launched -->
+          <p class="card__work">Currently building for <b>Alloy Homes LLC</b>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p class="foot__name">Evans Group, LLC</p>
+    <p class="foot__meta">Web design · Hosting · Digital marketing · Utah</p>
+    <p class="foot__legal">Pricing reflects our current services agreement and is valid for 30 days from quote. &copy; <span id="yr">2026</span> Evans Group, LLC.</p>
+  </div>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   Evans Group, LLC — site behavior
+   Plain script, no build step, no dependencies.
+   ═══════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  var EMAIL = 'evanszac59@gmail.com';
+  var BUILD_PRICE = 3000;
+  var BUILD_DEPOSIT = 1500;
+
+  var money = function (n) {
+    return '$' + Math.round(n).toLocaleString('en-US');
+  };
+
+  var $  = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ── Footer year ─────────────────────────────────────────── */
+  var yr = $('#yr');
+  if (yr) yr.textContent = String(new Date().getFullYear());
+
+  /* ── Estimator ───────────────────────────────────────────── */
+  var estimator = $('#estimator');
+  if (estimator) {
+
+    var checks = $$('input[type="checkbox"][data-kind]', estimator);
+    var qtys   = $$('.qty__val', estimator);
+
+    var out = {
+      once:  $('#sumOnce'),
+      month: $('#sumMonth'),
+      from:  $('#sumFrom'),
+      start: $('#sumStart'),
+      note:  $('#startNote'),
+      year:  $('#sumYear'),
+      echo:  $('#scopeEcho')
+    };
+
+    // Reads the whole form and returns a plain snapshot of the scope.
+    function readScope() {
+      var onceTotal = 0, monthTotal = 0, hasFrom = false;
+      var buildOn = false, items = [];
+
+      checks.forEach(function (c) {
+        if (!c.checked) return;
+        var amt = parseFloat(c.dataset.amt) || 0;
+        var name = $('.line__name', c.closest('.line')).textContent.trim();
+
+        if (c.dataset.kind === 'once') {
+          onceTotal += amt;
+          if (amt === BUILD_PRICE) buildOn = true;
+          items.push(name + ' — ' + money(amt) + ' one-time');
+        } else {
+          monthTotal += amt;
+          if (c.dataset.from) hasFrom = true;
+          items.push(name + ' — ' + (c.dataset.from ? 'from ' : '') + money(amt) + '/mo');
+        }
+      });
+
+      qtys.forEach(function (q) {
+        var n = parseInt(q.value, 10) || 0;
+        if (n <= 0) return;
+        var amt = parseFloat(q.dataset.amt) || 0;
+        var name = $('.line__name', q.closest('.line')).textContent.trim();
+        monthTotal += n * amt;
+        items.push(name + ' \u00d7 ' + n + ' — ' + money(n * amt) + '/mo');
+      });
+
+      var deposit   = buildOn ? BUILD_DEPOSIT : 0;
+      var otherOnce = onceTotal - (buildOn ? BUILD_PRICE : 0);
+
+      return {
+        once:   onceTotal,
+        month:  monthTotal,
+        from:   hasFrom,
+        build:  buildOn,
+        start:  deposit + otherOnce + monthTotal,
+        year:   onceTotal + monthTotal * 12,
+        items:  items
+      };
+    }
+
+    function render() {
+      var s = readScope();
+
+      out.once.textContent  = money(s.once);
+      out.year.textContent  = money(s.year);
+      out.start.textContent = money(s.start);
+
+      // Keep the "+" marker inside the monthly figure without clobbering it.
+      out.month.firstChild.nodeValue = money(s.month);
+      out.from.hidden = !s.from;
+
+      var parts = [];
+      if (s.build) parts.push('50% build deposit (' + money(BUILD_DEPOSIT) + ')');
+      if (s.once - (s.build ? BUILD_PRICE : 0) > 0) parts.push('one-time setup');
+      if (s.month > 0) parts.push('your first month');
+
+      out.note.textContent = parts.length
+        ? parts.join(' plus ').replace(/^./, function (m) { return m.toUpperCase(); }) + '.'
+        : 'Nothing selected yet — check a service above.';
+
+      if (out.echo) {
+        out.echo.innerHTML = 'Scope selected above: <b>' +
+          (s.items.length
+            ? s.items.length + ' item' + (s.items.length === 1 ? '' : 's') + ' \u00b7 ' +
+              money(s.once) + ' one-time \u00b7 ' + money(s.month) + '/mo'
+            : 'nothing yet') +
+          '</b>';
+      }
+
+      window.__scope = s;
+    }
+
+    estimator.addEventListener('change', render);
+    estimator.addEventListener('input', render);
+
+    // Quantity steppers
+    $$('.qty__btn', estimator).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var input = $('.qty__val', btn.parentNode);
+        var min = parseInt(input.min, 10) || 0;
+        var max = parseInt(input.max, 10) || 99;
+        var next = (parseInt(input.value, 10) || 0) + parseInt(btn.dataset.step, 10);
+        input.value = Math.min(max, Math.max(min, next));
+        render();
+      });
+    });
+
+    // Guard against pasted or typed junk in the number fields
+    qtys.forEach(function (q) {
+      q.addEventListener('blur', function () {
+        var min = parseInt(q.min, 10) || 0;
+        var max = parseInt(q.max, 10) || 99;
+        var v = parseInt(q.value, 10);
+        q.value = isNaN(v) ? min : Math.min(max, Math.max(min, v));
+        render();
+      });
+    });
+
+    render();
+
+    // "Send this scope" — jump to the form and put the cursor in it
+    var send = $('#sendScope');
+    if (send) {
+      send.addEventListener('click', function () {
+        setTimeout(function () {
+          var f = $('#f-name');
+          if (f) f.focus({ preventScroll: true });
+        }, 550);
+      });
+    }
+  }
+
+  /* ── Contact form → email handoff ────────────────────────── */
+  var form = $('#contactForm');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      var val = function (id) { return ($(id) || {}).value || ''; };
+      var s = window.__scope;
+
+      var lines = [
+        'Name:     ' + val('#f-name'),
+        'Business: ' + val('#f-biz'),
+        'Email:    ' + val('#f-email'),
+        'Phone:    ' + (val('#f-phone') || '—'),
+        '',
+        'What they want fixed:',
+        val('#f-msg') || '—',
+        ''
+      ];
+
+      if (s && s.items.length) {
+        lines.push('--- Scope selected on the site ---');
+        s.items.forEach(function (i) { lines.push('  \u2022 ' + i); });
+        lines.push('');
+        lines.push('One-time:     ' + money(s.once));
+        lines.push('Monthly:      ' + money(s.month) + (s.from ? '+' : ''));
+        lines.push('Due to start: ' + money(s.start));
+      }
+
+      var subject = 'Website inquiry — ' + (val('#f-biz') || val('#f-name') || 'new lead');
+      var href = 'mailto:' + EMAIL +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body='    + encodeURIComponent(lines.join('\r\n'));
+
+      window.location.href = href;
+    });
+  }
+
+  /* ── Scroll reveal ───────────────────────────────────────── */
+  var targets = $$(
+    '#sheet-02 .head, #sheet-02 .lede, .spec__card,' +
+    '#sheet-03 .head, #sheet-03 .lede, .track__step,' +
+    '#sheet-04 .head, #sheet-04 .lede, .est__pick, .tally,' +
+    '#sheet-05 .head, .split__col, .note,' +
+    '#contact .head, #contact .lede, .form, .card'
+  );
+
+  if ('IntersectionObserver' in window && targets.length) {
+    targets.forEach(function (el, i) {
+      el.classList.add('reveal');
+      el.style.transitionDelay = (Math.min(i % 4, 3) * 70) + 'ms';
+    });
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+
+    targets.forEach(function (el) { io.observe(el); });
+  }
+
+})();
+</script>
+</body>
+</html>
